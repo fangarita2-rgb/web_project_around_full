@@ -12,6 +12,38 @@
   object-fit: contain;
 }
 
+.header__nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+.header__user-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header__email {
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.header__link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.header__button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: #545454;
+  font-size: 18px;
+}
+
 @media screen and (max-width: 544px) {
   .header {
     min-height: 85px;
@@ -21,5 +53,13 @@
     width: 126px;
     height: 24px;
     margin: 0 0 0 7px;
+  }
+
+  .header__email {
+    font-size: 14px;
+  }
+
+  .header__link {
+    font-size: 14px;
   }
 }

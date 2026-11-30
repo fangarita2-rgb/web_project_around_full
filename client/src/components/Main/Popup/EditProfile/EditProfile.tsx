@@ -18,7 +18,7 @@ export default function EditProfile(): React.JSX.Element {
     if (!value.trim()) return 'Este campo es obligatorio';
     if (field === 'name') {
       if (value.length < 2) return 'El nombre debe tener al menos 2 caracteres';
-      if (value.length > 40) return 'El nombre no puede superar los 40 caracteres';
+      if (value.length > 30) return 'El nombre no puede superar los 30 caracteres';
     }
     if (field === 'about') {
       if (value.length < 2) return 'La descripción debe tener al menos 2 caracteres';
@@ -70,7 +70,7 @@ export default function EditProfile(): React.JSX.Element {
           name="name"
           placeholder="Nombre"
           minLength={2}
-          maxLength={40}
+          maxLength={30}
           required
           type="text"
           value={name}

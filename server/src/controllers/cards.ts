@@ -33,14 +33,16 @@ export const deleteCard = async (req: Request, res: Response): Promise<void> => 
 
 export const likeCard = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
-  const card = await Card.findByIdAndUpdate(id, { $addToSet: { likes: req.user?._id } }, { new: true });
+  const userId = req.user?._id;
+  const card = await Card.findByIdAndUpdate(id, { $addToSet: { likes: userId } }, { new: true });
   if (!card) throw Object.assign(new Error('Tarjeta no encontrada'), { statusCode: 404 });
-  res.json(card);
+  res.json({ ...card.toObject(), isLiked: card.likes.some((lid) => lid.toString() === userId) });
 };
 
 export const dislikeCard = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
-  const card = await Card.findByIdAndUpdate(id, { $pull: { likes: req.user?._id } }, { new: true });
+  const userId = req.user?._id;
+  const card = await Card.findByIdAndUpdate(id, { $pull: { likes: userId } }, { new: true });
   if (!card) throw Object.assign(new Error('Tarjeta no encontrada'), { statusCode: 404 });
-  res.json(card);
+  res.json({ ...card.toObject(), isLiked: card.likes.some((lid) => lid.toString() === userId) });
 };

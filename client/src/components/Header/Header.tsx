@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import logo from '../../images/logo.svg';
 
 interface HeaderProps {
   isLoggedIn?: boolean;
@@ -12,7 +13,7 @@ export const Header: React.FC<HeaderProps> = ({ isLoggedIn, userEmail, onSignOut
 
   return (
     <header className="header">
-      <div className="header__logo" />
+      <img src={logo} alt="Around The U.S." className="header__logo" />
       <div className="header__nav">
         {isLoggedIn ? (
           <div className="header__user-info">
