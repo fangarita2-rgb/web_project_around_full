@@ -17,7 +17,7 @@ interface IUserModel extends Model<IUser> {
 
 const userSchema = new Schema<IUser>({
   name: { type: String, required: true, minlength: 2, maxlength: 30, default: 'Jacques Cousteau' },
-  about: { type: String, required: true, minlength: 2, maxlength: 30, default: 'Explorador' },
+  about: { type: String, required: true, minlength: 2, maxlength: 200, default: 'Explorador' },
   avatar: {
     type: String, required: true,
     validate: { validator: (v: string) => urlRegex.test(v), message: 'Formato de URL para el avatar inválido' },
